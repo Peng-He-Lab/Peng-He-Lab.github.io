@@ -159,12 +159,25 @@
             transform: translateY(-5px);
         }
 
+        .person-card .portrait-crop,
         .person-card img {
             width: 180px; /* Slightly smaller to fit 3 columns */
             height: 180px;
             border-radius: 50%;
             margin: 0 auto 1.5rem;
             object-fit: cover;
+        }
+
+        .portrait-crop {
+            display: inline-block;
+            overflow: hidden;
+            vertical-align: bottom;
+        }
+
+        .person-card .portrait-crop img {
+            display: block;
+            margin: 0;
+            border-radius: 0;
         }
 
         .person-card h4 {
@@ -878,7 +891,9 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
           
           <div class="person-card">
-              <img src="materials/Kostas_crop.png" alt="Dr. Konstantinos Stasinos">
+              <span class="portrait-crop">
+                  <img src="materials/Kostas_crop.png" alt="Dr. Konstantinos Stasinos" style="object-position: center top; transform: scale(3.5); transform-origin: 57% 30%;">
+              </span>
               <h4>Dr. Konstantinos Stasinos</h4>
               <p class="role">Postdoctoral Researcher</p>
               <p class="person-bio">
@@ -914,7 +929,9 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Wenjiang.jpg" alt="Wenjiang Zhou">
+              <span class="portrait-crop">
+                  <img src="materials/Wenjiang.jpg" alt="Wenjiang Zhou" style="transform: scale(2); transform-origin: 65% 35%;">
+              </span>
               <h4>Wenjiang Zhou</h4>
               <p class="role">Junior Specialist</p>
               <p class="person-bio">
@@ -924,7 +941,7 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Ruijia.jpg" alt="Ruijia Tian">
+              <img src="materials/Ruijia.jpg" alt="Ruijia Tian" style="object-position: center 10%;">
               <h4>Ruijia Tian</h4>
               <p class="role">Junior Specialist</p>
               <p class="person-bio">
@@ -960,15 +977,6 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
           
           <div class="person-card">
-              <img src="materials/Bharathi.jpg" alt="Bharathi Arivazhagan">
-              <h4>Bharathi Arivazhagan</h4>
-              <p class="role">Undergraduate URAP Student</p>
-              <p class="person-bio">
-              UC Berkeley
-              </p>
-          </div>
-
-          <div class="person-card">
               <img src="materials/Kevin.jpg" alt="Kevin Pan Luo">
               <h4>Kevin Pan Luo</h4>
               <p class="role">Undergraduate URAP Student</p>
@@ -988,7 +996,7 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Claire.JPG" alt="Claire Zhang">
+              <img src="materials/Claire.JPG" alt="Claire Zhang" style="object-position: center 10%;">
               <h4>Claire Zhang</h4>
               <p class="role">Undergraduate URAP Student</p>
               <p class="person-bio">
@@ -1006,7 +1014,7 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Vikram.jpg" alt="Vikram Scherfke">
+              <img src="materials/Vikram.jpg" alt="Vikram Scherfke" style="object-position: center 10%;">
               <h4>Vikram Scherfke</h4>
               <p class="role">Undergraduate URAP Student</p>
               <p class="person-bio">
@@ -1024,7 +1032,7 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Xiuyuan.jpg" alt="Xiuyuan Lu">
+              <img src="materials/Xiuyuan.jpg" alt="Xiuyuan Lu" style="object-position: center top;">
               <h4>Xiuyuan Lu</h4>
               <p class="role">Undergraduate URAP Student</p>
               <p class="person-bio">
@@ -1042,33 +1050,13 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
           </div>
 
           <div class="person-card">
-              <img src="materials/Mrunali.jpg" alt="Mrunali Thokadiwala">
+              <img src="materials/Mrunali.jpg" alt="Mrunali Thokadiwala" style="object-position: center 10%;">
               <h4>Mrunali Thokadiwala</h4>
               <p class="role">Visiting Researcher</p>
               <p class="person-bio">
               San Jose State U (MSc)<br>
               Vellore Institute (MSc)<br>
               VNSGU Surat (BSc)
-          </p>
-          </div>
-
-          <div class="person-card">
-              <img src="materials/Ming.jpeg" alt="Ming Sun">
-              <h4>Ming Sun</h4>
-              <p class="role">Visiting Graduate Student</p>
-              <p class="person-bio">
-              Stanford (MSc)<br>
-              Southern Medical U (MBBS)
-          </p>
-          </div>
-
-          <div class="person-card">
-              <img src="materials/Yiye.jpeg" alt="Yiye Chi">
-              <h4>Yiye Chi</h4>
-              <p class="role">Visiting Undergraduate Student</p>
-              <p class="person-bio">
-              UC Berkeley (Exchange Student)<br>
-              CUHK-Shenzhen (BSc)
           </p>
           </div>
 
@@ -1212,10 +1200,34 @@ Long-term vision: progressive conversion of Class II uncertainty into Class I de
                   <td>MSc student, Health Data Science program, UCSF (starting Fall 2026)</td>
                 </tr>
                 <tr>
+                  <td>Ming Sun</td>
+                  <td>Visiting Graduate Student</td>
+                  <td>Stanford</td>
+                  <td></td>
+                </tr>
+                <tr>
                   <td>Peijun Liu</td>
                   <td>Master student</td>
                   <td>UCSF</td>
                   <td>Research Associate at NCIRE</td>
+                </tr>
+                <tr>
+                  <td>Yiye Chi</td>
+                  <td>Visiting Undergraduate Student</td>
+                  <td>UC Berkeley / CUHK-Shenzhen</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Bharathi Arivazhagan</td>
+                  <td>Undergraduate URAP Student</td>
+                  <td>UC Berkeley</td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>Jason Jingxing Chen</td>
+                  <td>High School Intern</td>
+                  <td>Mercersburg Academy</td>
+                  <td></td>
                 </tr>
                 <tr>
                   <td>Ethan Boat</td>
